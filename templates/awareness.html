@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Safety Guide | LinkGuard Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #f4f7fa; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+            color: #1e293b;
+        }
+        
+        /* Premium Navbar */
+        .custom-navbar { 
+            background: rgba(15, 23, 42, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 15px 0; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+        }
+        .navbar-brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; }
+        .nav-link { font-weight: 500; padding: 8px 15px !important; transition: all 0.3s; border-radius: 8px; }
+        .nav-link:hover { background: rgba(255,255,255,0.1); color: #38bdf8 !important; }
+        .nav-link.active { color: #10b981 !important; background: rgba(16, 185, 129, 0.1); }
+        
+        /* Deep Gradient Hero Section */
+        .hero-section { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+            margin-bottom: 50px;
+        }
+        .hero-title { font-weight: 800; font-size: 3rem; letter-spacing: -1px; }
+
+        /* Section Titles */
+        .section-title { position: relative; display: inline-block; margin-bottom: 40px; font-weight: 800; color: #0f172a; }
+        .section-title::after { content: ''; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); width: 60px; height: 4px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); border-radius: 2px;}
+        
+        /* Floating Scam Cards */
+        .scam-card { 
+            background: white; border-radius: 16px; padding: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04); border: 1px solid rgba(226, 232, 240, 0.8); 
+            border-top: 5px solid #ef4444; height: 100%; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .scam-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .icon-circle { 
+            width: 70px; height: 70px; background: #fee2e2; color: #ef4444; 
+            border-radius: 20px; display: flex; align-items: center; justify-content: center; 
+            font-size: 1.8rem; margin-bottom: 20px; transition: transform 0.3s;
+        }
+        .scam-card:hover .icon-circle { transform: scale(1.1) rotate(-5deg); }
+        
+        /* Resource Links */
+        .resource-card { 
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; 
+            padding: 20px; transition: 0.2s; text-decoration: none; color: inherit; display: block; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .resource-card:hover { border-color: #3b82f6; background: #f8fafc; transform: translateX(5px); box-shadow: 0 6px 12px rgba(59, 130, 246, 0.05); }
+        
+        /* Checklist Styling */
+        .checklist-item { 
+            display: flex; align-items: flex-start; margin-bottom: 20px; padding: 20px; 
+            background: white; border-radius: 12px; border-left: 5px solid #10b981; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; border-left-width: 5px;
+        }
+        
+        /* Video Container (For Dynamic Embeds) */
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="fa-solid fa-shield-halved text-primary me-2 fs-3"></i>LinkGuard<span class="text-primary ms-1">Pro</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-2 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link active text-white" href="/stay-safe/"><i class="fa-solid fa-user-shield me-1"></i>Stay Safe</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link text-white" href="/api/"><i class="fa-solid fa-bolt text-warning me-1"></i>API Docs</a></li> -->
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="/" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm">
+                            <i class="fa-solid fa-arrow-left me-1"></i>Live Scanner
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <i class="fa-solid fa-user-secret fa-4x mb-4 text-danger opacity-75 drop-shadow"></i>
+            <h1 class="hero-title">The Ultimate Cyber Safety Guide</h1>
+            <p class="fs-5 opacity-75 mt-3 max-w-75 mx-auto" style="max-width: 700px;">Equip yourself with the knowledge to identify, avoid, and report the most sophisticated online scams targeting users today.</p>
+        </div>
+    </div>
+
+    <div class="container mb-5 pb-4">
+        
+        <div class="text-center mt-5 mb-5">
+            <h2 class="section-title">Top 6 Active Threat Vectors</h2>
+            <p class="text-muted">Cybercriminals are constantly evolving. Watch out for these highly effective scams.</p>
+        </div>
+        
+        <div class="row g-4 mb-5 pb-3">
+            <div class="col-md-4">
+                <div class="scam-card">
+                    <div class="icon-circle"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <h5 class="fw-bold text-dark mb-3">Smishing & Phishing</h5>
+                    <p class="text-muted small">Fake texts posing as FedEx, Banks, or Income Tax dept saying "Your account is locked" or "Delivery failed".</p>
+                    <div class="mt-3 pt-3 border-top border-light">
+                        <strong class="text-dark small"><i class="fa-solid fa-shield-halved text-success me-1"></i>Defense:</strong><br>
+                        <span class="text-muted small">Never click direct links. Always use official apps or type the URL manually.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="scam-card" style="border-top-color: #f59e0b;">
+                    <div class="icon-circle" style="background: #fef3c7; color: #f59e0b;"><i class="fa-solid fa-headset"></i></div>
+                    <h5 class="fw-bold text-dark mb-3">Fake Tech Support</h5>
+                    <p class="text-muted small">Pop-ups claiming "Your PC is infected! Call this number." or fake customer care numbers placed via Google Ads.</p>
+                    <div class="mt-3 pt-3 border-top border-light">
+                        <strong class="text-dark small"><i class="fa-solid fa-shield-halved text-success me-1"></i>Defense:</strong><br>
+                        <span class="text-muted small">Never call numbers from pop-ups. Never install screen-sharing apps like AnyDesk.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="scam-card" style="border-top-color: #3b82f6;">
+                    <div class="icon-circle" style="background: #dbeafe; color: #3b82f6;"><i class="fa-brands fa-telegram"></i></div>
+                    <h5 class="fw-bold text-dark mb-3">Task/Job Fraud</h5>
+                    <p class="text-muted small">WhatsApp messages offering money to "like YouTube videos". They eventually ask you to deposit money for "premium tasks".</p>
+                    <div class="mt-3 pt-3 border-top border-light">
+                        <strong class="text-dark small"><i class="fa-solid fa-shield-halved text-success me-1"></i>Defense:</strong><br>
+                        <span class="text-muted small">Real jobs pay you, you don't pay them. Block and report such numbers instantly.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="scam-card" style="border-top-color: #10b981;">
+                    <div class="icon-circle" style="background: #d1fae5; color: #10b981;"><i class="fa-solid fa-chart-line"></i></div>
+                    <h5 class="fw-bold text-dark mb-3">Crypto / Investment Scams</h5>
+                    <p class="text-muted small">Fake trading apps or "experts" on Instagram promising 200% returns in 3 days. Once invested, you can never withdraw.</p>
+                    <div class="mt-3 pt-3 border-top border-light">
+                        <strong class="text-dark small"><i class="fa-solid fa-shield-halved text-success me-1"></i>Defense:</strong><br>
+                        <span class="text-muted small">Only use SEBI/Govt registered brokers. High returns always mean high risk of fraud.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="scam-card" style="border-top-color: #8b5cf6;">
+                    <div class="icon-circle" style="background: #ede9fe; color: #8b5cf6;"><i class="fa-solid fa-heart-crack"></i></div>
+                    <h5 class="fw-bold text-dark mb-3">Pig Butchering (Romance)</h5>
+                    <p class="text-muted small">Scammer builds a romantic relationship over months on dating apps, then convinces the victim to invest in a fake crypto platform.</p>
+                    <div class="mt-3 pt-3 border-top border-light">
+                        <strong class="text-dark small"><i class="fa-solid fa-shield-halved text-success me-1"></i>Defense:</strong><br>
+                        <span class="text-muted small">Never send money or invest based on advice from an online romance.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="scam-card" style="border-top-color: #ec4899;">
+                    <div class="icon-circle" style="background: #fce7f3; color: #ec4899;"><i class="fa-solid fa-qrcode"></i></div>
+                    <h5 class="fw-bold text-dark mb-3">QR Code Scam (Quishing)</h5>
+                    <p class="text-muted small">Fraudsters place fake QR codes over real ones at shops or parking meters. Scanning them takes you to a fake payment page.</p>
+                    <div class="mt-3 pt-3 border-top border-light">
+                        <strong class="text-dark small"><i class="fa-solid fa-shield-halved text-success me-1"></i>Defense:</strong><br>
+                        <span class="text-muted small">Check the name before entering UPI PIN. UPI PIN is ONLY used to send money, not receive.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5 mt-4">
+            <div class="col-lg-6">
+                <h3 class="fw-bold text-dark border-bottom pb-3 mb-4"><i class="fa-solid fa-building-columns text-primary me-2"></i>Official Reporting Portals</h3>
+                <p class="text-muted mb-4">If you have been scammed, time is critical. Report it immediately to the proper authorities.</p>
+                
+                <a href="https://cybercrime.gov.in/" target="_blank" class="resource-card mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-bold text-dark m-0 fs-5 mb-1">National Cyber Crime Portal</h6>
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-2 py-1 small me-2">India</span>
+                            <span class="text-muted small">File a complaint officially</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-primary opacity-50 fs-4"></i>
+                    </div>
+                </a>
+                
+                <a href="https://reportfraud.ftc.gov/" target="_blank" class="resource-card mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-bold text-dark m-0 fs-5 mb-1">Federal Trade Commission</h6>
+                            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 rounded-pill px-2 py-1 small me-2">Global / US</span>
+                            <span class="text-muted small">Report fraud and identity theft</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-info opacity-50 fs-4"></i>
+                    </div>
+                </a>
+
+                <a href="https://www.ic3.gov/" target="_blank" class="resource-card mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-bold text-dark m-0 fs-5 mb-1">FBI Internet Crime Center</h6>
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-2 py-1 small me-2">Global</span>
+                            <span class="text-muted small">Report serious cyber crimes</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-danger opacity-50 fs-4"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <h3 class="fw-bold text-dark border-bottom pb-3 mb-4"><i class="fa-solid fa-list-check text-success me-2"></i>Your Daily Security Checklist</h3>
+                <p class="text-muted mb-4">Follow these fundamental rules to drastically reduce your risk of getting hacked.</p>
+                
+                <div class="checklist-item">
+                    <div class="bg-success bg-opacity-10 p-2 rounded-circle me-3">
+                        <i class="fa-solid fa-lock text-success fs-5 m-1"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block text-dark fs-5 mb-1">Enable 2-Factor Authentication (2FA)</strong>
+                        <span class="text-muted small lh-base">Turn on 2FA for your Email, WhatsApp, and Bank accounts. Use an Authenticator app over SMS.</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="bg-success bg-opacity-10 p-2 rounded-circle me-3">
+                        <i class="fa-solid fa-key text-success fs-5 m-1"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block text-dark fs-5 mb-1">Use a Password Manager</strong>
+                        <span class="text-muted small lh-base">Stop reusing the same password. Use tools like Bitwarden or 1Password to generate strong, unique passwords.</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="bg-success bg-opacity-10 p-2 rounded-circle me-3">
+                        <i class="fa-solid fa-shield-halved text-success fs-5 m-1"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block text-dark fs-5 mb-1">Install an Ad-Blocker</strong>
+                        <span class="text-muted small lh-base">Use uBlock Origin on your browser. It blocks malicious pop-ups and fake download buttons automatically.</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item border-left-warning" style="border-left-color: #f59e0b;">
+                    <div class="bg-warning bg-opacity-10 p-2 rounded-circle me-3">
+                        <i class="fa-solid fa-magnifying-glass text-warning fs-5 m-1"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block text-dark fs-5 mb-1">Verify Before You Trust</strong>
+                        <span class="text-muted small lh-base">Always run suspicious links through <b>LinkGuard Pro</b> before clicking them.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white border-top py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-1 rounded-pill mb-2 fw-bold"><i class="fa-solid fa-play me-1"></i>Video Hub</span>
+                <h2 class="fw-bold text-dark">Watch & Learn</h2>
+                <p class="text-muted">Real examples of how scammers operate in the wild.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                {% if active_videos %}
+                    {% for video in active_videos %}
+                    <div class="col-md-6 col-lg-3">
+                        <div class="bg-white border rounded-4 p-2 h-100 mb-0 shadow-sm transition" style="transition: 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div class="video-container mb-3">
+                                {{ video.embed_code|safe }}
+                            </div>
+                            <div class="px-2 pb-2">
+                                <h6 class="fw-bold text-dark mb-1 lh-base">{{ video.title }}</h6>
+                                {% if video.description %}
+                                <p class="text-muted small mb-0" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ video.description }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 text-center py-5">
+                        <i class="fa-solid fa-video-slash fa-3x text-muted opacity-25 mb-3"></i>
+                        <h5 class="text-muted fw-bold">No videos currently available.</h5>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 bg-dark text-center text-muted small mt-auto">
+        <div class="container">
+            <p class="mb-1 text-white opacity-75">Knowledge is the ultimate firewall.</p>
+            <span class="opacity-50">Developed with <i class="fa-solid fa-shield-virus text-info mx-1"></i> by</span> <b class="text-white tracking-wide">Harman Sidhu</b>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

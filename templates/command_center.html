@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkGuard Pro | Command Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            background-color: #0f172a; 
+            color: #f8fafc; 
+            font-family: 'Inter', 'Segoe UI', sans-serif; 
+            overflow-x: hidden; 
+        }
+        
+        /* Admin Navbar */
+        .admin-navbar { background: #1e293b; border-bottom: 1px solid #334155; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        
+        /* Dashboard Cards */
+        .stat-card { background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid #334155; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); transition: 0.3s; }
+        .stat-card:hover { transform: translateY(-3px); border-color: #475569; }
+        .chart-container { background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid #334155; height: 320px; }
+        
+        /* Fixed Dark Table Styling */
+        .table-container { background: #1e293b; border-radius: 12px; border: 1px solid #334155; padding: 20px; margin-top: 25px; }
+        .table-scroll { max-height: 400px; overflow-y: auto; border-radius: 8px; border: 1px solid #334155; }
+        
+        /* Custom Scrollbar */
+        .table-scroll::-webkit-scrollbar { width: 6px; }
+        .table-scroll::-webkit-scrollbar-track { background: #0f172a; }
+        .table-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+        
+        /* Table Customization */
+        .table-dark-custom { color: #cbd5e1; margin-bottom: 0; --bs-table-bg: transparent; }
+        .table-dark-custom thead th { background-color: #0f172a; color: #94a3b8; border-bottom: 2px solid #334155; position: sticky; top: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; z-index: 1;}
+        .table-dark-custom tbody tr { border-bottom: 1px solid #334155; transition: all 0.2s; }
+        .table-dark-custom tbody tr:hover { background-color: rgba(255, 255, 255, 0.05); }
+        .table-dark-custom td { vertical-align: middle; font-size: 0.9rem; padding: 15px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark admin-navbar sticky-top py-3">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold text-white" href="#">
+                <i class="fa-solid fa-satellite-dish text-info me-2"></i>LinkGuard Pro <span class="text-muted fw-normal fs-6 ms-1">| Command Center</span>
+            </a>
+            <div class="ms-auto">
+                <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="/"><i class="fa-solid fa-arrow-left me-1"></i>Live Scanner</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4 py-4">
+        
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card border-top border-4 border-primary">
+                    <h6 class="text-muted text-uppercase fw-bold mb-2">Total Scans</h6>
+                    <h2 class="fw-bold mb-0 text-white">{{ total_scans }} <i class="fa-solid fa-globe float-end text-primary opacity-50"></i></h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card border-top border-4 border-success">
+                    <h6 class="text-muted text-uppercase fw-bold mb-2">Safe Links</h6>
+                    <h2 class="fw-bold mb-0 text-white">{{ safe_scans }} <i class="fa-solid fa-shield-check float-end text-success opacity-50"></i></h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card border-top border-4 border-warning">
+                    <h6 class="text-muted text-uppercase fw-bold mb-2">Suspicious</h6>
+                    <h2 class="fw-bold mb-0 text-white">{{ warning_scans }} <i class="fa-solid fa-triangle-exclamation float-end text-warning opacity-50"></i></h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card border-top border-4 border-danger">
+                    <h6 class="text-muted text-uppercase fw-bold mb-2">Malicious Blocked</h6>
+                    <h2 class="fw-bold mb-0 text-white">{{ danger_scans }} <i class="fa-solid fa-skull-crossbones float-end text-danger opacity-50"></i></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-5">
+                <div class="chart-container d-flex justify-content-center">
+                    <canvas id="threatPieChart"></canvas>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="chart-container d-flex justify-content-center">
+                    <canvas id="threatBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-white m-0"><i class="fa-solid fa-list-ul text-info me-2"></i>Live Threat Intelligence Log</h5>
+                <span class="text-muted small">Showing last {{ recent_logs|length }} scans</span>
+            </div>
+            
+            <div class="table-scroll">
+                <table class="table table-dark table-borderless table-dark-custom w-100">
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Scanned Target (Hover to view full)</th>
+                            <th style="width: 15%;">Risk Score</th>
+                            <th style="width: 20%;">Category</th>
+                            <th style="width: 20%;">Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if recent_logs %}
+                            {% for log in recent_logs %}
+                            <tr>
+                                <td class="text-truncate text-white" style="max-width: 300px;" title="{{ log.url }}">
+                                    {% if log.color == 'danger' %}
+                                        <i class="fa-solid fa-bug text-danger me-2"></i>
+                                    {% elif log.color == 'warning' %}
+                                        <i class="fa-solid fa-eye text-warning me-2"></i>
+                                    {% else %}
+                                        <i class="fa-solid fa-check text-success me-2"></i>
+                                    {% endif %}
+                                    <a href="{{ log.url }}" target="_blank" class="text-white text-decoration-none">{{ log.url }}</a>
+                                </td>
+                                
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="me-2 fw-bold text-{{ log.color }}">{{ log.risk_score }}%</span>
+                                        <div class="progress flex-grow-1" style="height: 6px; background-color: #334155;">
+                                          <div class="progress-bar bg-{{ log.color }}" style="width: {{ log.risk_score }}%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                
+                                <td>
+                                    <span class="badge border border-{{ log.color }} text-{{ log.color }} rounded-pill px-3 py-1" style="background-color: rgba(var(--bs-{{ log.color }}-rgb), 0.1);">
+                                        {{ log.status }}
+                                    </span>
+                                </td>
+                                
+                                <td class="text-muted small bg-white">
+                                    {{ log.scanned_at|date:"d M Y, H:i A" }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="fa-solid fa-database fa-2x mb-2 opacity-50"></i><br>
+                                    No scan data available yet.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Pie Chart
+        const pieCtx = document.getElementById('threatPieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Safe', 'Suspicious', 'Malicious'],
+                datasets: [{
+                    data: [{{ safe_scans|default:0 }}, {{ warning_scans|default:0 }}, {{ danger_scans|default:0 }}],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                    borderWidth: 0, hoverOffset: 4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'right', labels: { color: '#cbd5e1', padding: 20 } }, title: { display: true, text: 'Threat Distribution', color: '#fff', font: { size: 16 } } } }
+        });
+
+        // Bar Chart
+        const barCtx = document.getElementById('threatBarChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: { 
+                labels: ['Safe', 'Suspicious', 'Malicious'], 
+                datasets: [{ 
+                    label: 'Number of URLs', 
+                    data: [{{ safe_scans|default:0 }}, {{ warning_scans|default:0 }}, {{ danger_scans|default:0 }}], 
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444'], 
+                    borderRadius: 6 
+                }] 
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: '#334155', borderDash: [5, 5] }, ticks: { color: '#cbd5e1', stepSize: 1 } }, x: { grid: { display: false }, ticks: { color: '#cbd5e1' } } }, plugins: { legend: { display: false }, title: { display: true, text: 'Scan Volume by Risk Level', color: '#fff', font: { size: 16 } } } }
+        });
+    </script>
+</body>
+</html>
